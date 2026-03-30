@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-kotti = {path = "../Kotti", editable = true}
+kotti = {git = "https://github.com/disko/Kotti.git", branch = "master"}
 
 [project.urls]
 Homepage = "https://github.com/disko/kotti_workflow"
