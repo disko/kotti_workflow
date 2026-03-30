@@ -1,0 +1,4 @@
+site_name: kotti_workflow
+theme:
+  name: material
+docs_dir: docs

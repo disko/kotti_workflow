@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kotti_workflow"
+version = "0.1.0.dev0"
+description = "Workflow integration add-on for the Kotti CMS."
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.10"
+license = {text = "BSD-derived (http://www.repoze.org/LICENSE.txt)"}
+authors = [
+    {name = "Kotti Developers", email = "kotti@googlegroups.com"},
+]
+keywords = ["kotti", "workflow", "cms", "pyramid"]
+dependencies = [
+    "kotti>=2.1",
+    "repoze.workflow>=1.0b1",
+    "pyramid_zcml>=1.1.0",
+]
+
+[tool.uv.sources]
+kotti = {path = "../Kotti", editable = true}
+
+[project.urls]
+Homepage = "https://github.com/disko/kotti_workflow"
+Repository = "https://github.com/disko/kotti_workflow"
+Changelog = "https://github.com/disko/kotti_workflow/blob/master/CHANGES.txt"
+
+[dependency-groups]
+test = [
+    "pytest>=8",
+    "pytest-cov",
+    "ruff>=0.11",
+    "setuptools<79",
+]
+
+# --- Build ---
+
+[tool.hatch.build.targets.wheel]
+packages = ["kotti_workflow"]
+
+# --- pytest ---
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+# --- ruff ---
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
